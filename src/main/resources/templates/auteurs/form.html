@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Auteur - Formulaire')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4" style="max-width: 720px;">
+    <h2 class="mb-3">
+        <i class="bi bi-person-plus text-primary"></i>
+        <span th:text="${auteur.id == null} ? 'Nouvel auteur' : 'Modifier auteur'"></span>
+    </h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/auteurs/enregistrer}" th:object="${auteur}" method="post" novalidate>
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label class="form-label">Nom <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control"
+                           th:field="*{nom}"
+                           th:classappend="${#fields.hasErrors('nom')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nationalité</label>
+                    <input type="text" class="form-control" th:field="*{nationalite}">
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a th:href="@{/auteurs}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

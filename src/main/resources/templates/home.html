@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Accueil - Bibliothèque')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4">
+    <div class="p-4 bg-white rounded-4 shadow-sm mb-4">
+        <h1 class="mb-1"><i class="bi bi-book-half text-primary"></i> Bienvenue</h1>
+        <p class="text-muted mb-0">Système de gestion d'une bibliothèque : livres, auteurs, emprunts et statistiques.</p>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+            <div class="card card-stat p-3">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="text-muted small">Livres au total</div>
+                        <div class="fs-3 fw-bold" th:text="${nbLivres}">0</div>
+                    </div>
+                    <i class="bi bi-book icon text-primary"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card card-stat p-3">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="text-muted small">Disponibles</div>
+                        <div class="fs-3 fw-bold text-success" th:text="${nbDisponibles}">0</div>
+                    </div>
+                    <i class="bi bi-check2-circle icon text-success"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card card-stat p-3">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="text-muted small">Empruntés (en cours)</div>
+                        <div class="fs-3 fw-bold text-warning" th:text="${nbEnCours}">0</div>
+                    </div>
+                    <i class="bi bi-arrow-left-right icon text-warning"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card card-stat p-3">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="text-muted small">En retard</div>
+                        <div class="fs-3 fw-bold text-danger" th:text="${nbEnRetard}">0</div>
+                    </div>
+                    <i class="bi bi-exclamation-triangle icon text-danger"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-6">
+            <div class="card card-stat p-3">
+                <h5><i class="bi bi-person-lines-fill text-primary"></i> Auteurs</h5>
+                <p class="text-muted mb-2">Catalogue des auteurs et de leurs œuvres.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="fs-4 fw-bold" th:text="${nbAuteurs}">0</div>
+                    <a th:href="@{/auteurs}" class="btn btn-outline-primary btn-sm">Gérer</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card card-stat p-3">
+                <h5><i class="bi bi-bar-chart text-primary"></i> Statistiques</h5>
+                <p class="text-muted mb-2">Emprunts par mois, top auteurs, taux de retard.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="fs-4 fw-bold" th:text="${nbEmprunts} + ' emprunts'">0</div>
+                    <a th:href="@{/statistiques}" class="btn btn-outline-primary btn-sm">Voir</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Emprunts')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0"><i class="bi bi-arrow-left-right text-primary"></i> Emprunts</h2>
+        <a th:href="@{/emprunts/nouveau}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Nouvel emprunt
+        </a>
+    </div>
+
+    <!-- Filtres -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <form th:action="@{/emprunts}" method="get" class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label small">Statut</label>
+                    <select name="statut" class="form-select form-select-sm">
+                        <option value="">— Tous —</option>
+                        <option th:each="s : ${statuts}"
+                                th:value="${s}" th:text="${s.libelle}"
+                                th:selected="${fStatut != null and fStatut.name() == s.name()}"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Du (date emprunt)</label>
+                    <input type="date" name="debut" class="form-control form-control-sm"
+                           th:value="${fDebut}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Au (date emprunt)</label>
+                    <input type="date" name="fin" class="form-control form-control-sm"
+                           th:value="${fFin}">
+                </div>
+                <div class="col-md-3 d-flex align-items-end gap-2">
+                    <button class="btn btn-primary btn-sm">
+                        <i class="bi bi-funnel"></i> Filtrer
+                    </button>
+                    <a th:href="@{/emprunts}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-x-circle"></i> Reset
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Livre</th>
+                    <th>Emprunteur</th>
+                    <th>Date emprunt</th>
+                    <th>Retour prévu</th>
+                    <th>Retour réel</th>
+                    <th>Statut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(emprunts)}">
+                    <td colspan="8" class="text-center text-muted py-4">Aucun emprunt.</td>
+                </tr>
+                <tr th:each="e : ${emprunts}">
+                    <td th:text="${e.id}">1</td>
+                    <td>
+                        <a th:href="@{/livres/{id}(id=${e.livre.id})}" class="text-decoration-none"
+                           th:text="${e.livre.titre}">Livre</a>
+                        <div class="small text-muted" th:text="${e.livre.auteur != null ? e.livre.auteur.nom : ''}">Auteur</div>
+                    </td>
+                    <td th:text="${e.emprunteur ?: '-'}">-</td>
+                    <td th:text="${#temporals.format(e.dateEmprunt,'dd/MM/yyyy')}">-</td>
+                    <td th:text="${#temporals.format(e.dateRetourPrevue,'dd/MM/yyyy')}">-</td>
+                    <td th:text="${e.dateRetourReelle != null ? #temporals.format(e.dateRetourReelle,'dd/MM/yyyy') : '-'}">-</td>
+                    <td>
+                        <span th:switch="${e.statut.name()}">
+                            <span th:case="'EN_COURS'"  class="badge bg-info text-dark">En cours</span>
+                            <span th:case="'EN_RETARD'" class="badge bg-danger">En retard</span>
+                            <span th:case="'RETOURNE'"  class="badge bg-success">Retourné</span>
+                        </span>
+                    </td>
+                    <td class="text-end">
+                        <form th:if="${e.statut.name() != 'RETOURNE'}"
+                              th:action="@{/emprunts/{id}/retourner(id=${e.id})}" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-success" title="Marquer comme retourné">
+                                <i class="bi bi-arrow-return-left"></i> Retour
+                            </button>
+                        </form>
+                        <form th:action="@{/emprunts/{id}/supprimer(id=${e.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('Supprimer cet emprunt ?');">
+                            <button class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

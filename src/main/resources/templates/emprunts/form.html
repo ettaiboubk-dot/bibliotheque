@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nouvel emprunt')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4" style="max-width: 720px;">
+    <h2 class="mb-3"><i class="bi bi-arrow-left-right text-primary"></i> Nouvel emprunt</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/emprunts/enregistrer}" th:object="${emprunt}" method="post" novalidate>
+
+                <div class="mb-3">
+                    <label class="form-label">Livre <span class="text-danger">*</span></label>
+                    <select class="form-select" th:field="*{livre}"
+                            th:classappend="${#fields.hasErrors('livre')} ? 'is-invalid'">
+                        <option value="">— Sélectionner un livre disponible —</option>
+                        <option th:each="l : ${livresDisponibles}"
+                                th:value="${l.id}"
+                                th:text="${l.titre + (l.auteur != null ? ' — ' + l.auteur.nom : '')}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('livre')}" th:errors="*{livre}"></div>
+                    <div class="form-text" th:if="${#lists.isEmpty(livresDisponibles)}">
+                        Aucun livre disponible actuellement.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Emprunteur</label>
+                    <input type="text" class="form-control" th:field="*{emprunteur}"
+                           placeholder="Nom de l'emprunteur (optionnel)">
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Date d'emprunt <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" th:field="*{dateEmprunt}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date de retour prévue <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" th:field="*{dateRetourPrevue}">
+                    </div>
+                </div>
+
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <a th:href="@{/emprunts}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

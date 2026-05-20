@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Livre - Formulaire')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4" style="max-width: 800px;">
+    <h2 class="mb-3">
+        <i class="bi bi-book text-primary"></i>
+        <span th:text="${livre.id == null} ? 'Nouveau livre' : 'Modifier livre'"></span>
+    </h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/livres/enregistrer}" th:object="${livre}" method="post" novalidate>
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label class="form-label">Titre <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{titre}"
+                           th:classappend="${#fields.hasErrors('titre')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}"></div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Auteur <span class="text-danger">*</span></label>
+                        <select class="form-select" th:field="*{auteur}"
+                                th:classappend="${#fields.hasErrors('auteur')} ? 'is-invalid'">
+                            <option value="">— Sélectionner —</option>
+                            <option th:each="a : ${auteurs}"
+                                    th:value="${a.id}" th:text="${a.nom}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('auteur')}" th:errors="*{auteur}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Catégorie</label>
+                        <select class="form-select" th:field="*{categorie}">
+                            <option value="">— Sélectionner —</option>
+                            <option th:each="c : ${categories}"
+                                    th:value="${c}" th:text="${c.libelle}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <label class="form-label">ISBN</label>
+                        <input type="text" class="form-control" th:field="*{isbn}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date de parution</label>
+                        <input type="date" class="form-control" th:field="*{dateParution}">
+                    </div>
+                </div>
+
+                <div class="form-check mt-3">
+                    <input type="checkbox" class="form-check-input" id="dispo" th:field="*{disponible}">
+                    <label class="form-check-label" for="dispo">Disponible</label>
+                </div>
+
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <a th:href="@{/livres}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

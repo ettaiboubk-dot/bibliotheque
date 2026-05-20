@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Statistiques')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4">
+    <h2 class="mb-3"><i class="bi bi-bar-chart text-primary"></i> Statistiques</h2>
+
+    <!-- Cartes synthèse -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card card-stat p-3 text-center">
+                <div class="text-muted small">Total emprunts</div>
+                <div class="fs-3 fw-bold" th:text="${totalEmprunts}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-stat p-3 text-center">
+                <div class="text-muted small">En cours</div>
+                <div class="fs-3 fw-bold text-info" th:text="${enCours}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-stat p-3 text-center">
+                <div class="text-muted small">En retard</div>
+                <div class="fs-3 fw-bold text-danger" th:text="${enRetard}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-stat p-3 text-center">
+                <div class="text-muted small">Taux de retard</div>
+                <div class="fs-3 fw-bold text-warning"
+                     th:text="${#numbers.formatDecimal(tauxRetard, 1, 2)} + ' %'">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <!-- Emprunts par mois -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="bi bi-calendar3 text-primary"></i> Emprunts par mois</h5>
+                </div>
+                <div class="card-body">
+                    <p th:if="${empruntsParMois.isEmpty()}" class="text-muted">Aucune donnée.</p>
+                    <div th:if="${!empruntsParMois.isEmpty()}">
+                        <div th:each="entry : ${empruntsParMois}" class="bar-row">
+                            <div class="small fw-semibold" th:text="${entry.key}">2026-01</div>
+                            <div>
+                                <div class="bar"
+                                     th:style="'width:' + (${entry.value} * 100 / ${maxMois}) + '%'"></div>
+                            </div>
+                            <div class="small fw-bold text-end" th:text="${entry.value}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top auteurs -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="bi bi-trophy text-primary"></i> Auteurs les plus empruntés</h5>
+                </div>
+                <div class="card-body">
+                    <p th:if="${topAuteurs.isEmpty()}" class="text-muted">Aucune donnée.</p>
+                    <div th:if="${!topAuteurs.isEmpty()}">
+                        <div th:each="entry : ${topAuteurs}" class="bar-row">
+                            <div class="small fw-semibold text-truncate" th:text="${entry.key}">Auteur</div>
+                            <div>
+                                <div class="bar"
+                                     th:style="'width:' + (${entry.value} * 100 / ${maxAuteurs}) + '%'"></div>
+                            </div>
+                            <div class="small fw-bold text-end" th:text="${entry.value}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
